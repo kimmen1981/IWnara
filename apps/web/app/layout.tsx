@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { siteConfig } from "@/lib/site-config";
-import { publicIndexing } from "@/lib/seo";
+import { pageMetadata, publicIndexing } from "@/lib/seo";
 import "./globals.css";
+
+const montserrat = localFont({
+  src: "../public/brand/montserrat.woff2", variable: "--font-montserrat",
+  weight: "100 900", style: "normal", display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: siteConfig.title, description: siteConfig.description,
+  ...pageMetadata("/", siteConfig.title, siteConfig.description),
   robots: { index: publicIndexing, follow: publicIndexing },
-  openGraph: { title: siteConfig.title, description: siteConfig.description, locale: "sv_SE", type: "website", siteName: siteConfig.name },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="sv"><body>{children}</body></html>;
+  return <html lang="sv" className={montserrat.variable}><body>{children}</body></html>;
 }

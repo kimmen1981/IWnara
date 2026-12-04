@@ -1,17 +1,12 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { products, shopConfig } from "@/lib/shop-config";
-import { pageUrl } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { SwishPayment } from "./swish-payment";
 import { ProductIllustration } from "./product-illustration";
 
-export const metadata: Metadata = {
-  title: "Butik – handla på gymmet | IW nära",
-  description: "Se produkter och priser i gymmet. Välj ditt tillskott och betala enkelt med Swish till IW nära.",
-  alternates: { canonical: pageUrl("/butik") },
-};
+export const metadata = pageMetadata("/butik", "Butik – handla på gymmet | IW Nära", "Se produkter och priser i gymmet. Välj ditt tillskott och betala enkelt med Swish till IW nära.");
 
 export default function ShopPage() {
   return <>

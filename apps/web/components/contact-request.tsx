@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { bookingConfirmation, bookingSubject } from "@/lib/membership";
 
-export function ContactRequest({ purpose, emailEnabled }: { purpose: "skonsmon" | "intro" | "member"; emailEnabled: boolean }) {
+export function ContactRequest({ purpose, emailEnabled }: { purpose: "skonsmon" | "intro" | "trial" | "member"; emailEnabled: boolean }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "mail">("idle");
@@ -12,7 +12,7 @@ export function ContactRequest({ purpose, emailEnabled }: { purpose: "skonsmon" 
   const sending = useRef(false);
   const receipt = useRef<HTMLDivElement>(null);
   const requestId = useRef<string | null>(null);
-  const subject = purpose === "skonsmon" ? bookingSubject : purpose === "intro" ? "Introduktion i Sörberge" : "Hjälp med medlemskap i Sörberge";
+  const subject = purpose === "skonsmon" ? bookingSubject : purpose === "intro" ? "Introduktion i Sörberge" : purpose === "trial" ? "Gratis provträning på egen hand i Sörberge" : "Hjälp med medlemskap i Sörberge";
   const emailUrl = `mailto:info@iwnara.se?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Namn: ${name.trim()}\nMobilnummer: ${phone.trim()}`)}`;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -44,7 +44,7 @@ export function ContactRequest({ purpose, emailEnabled }: { purpose: "skonsmon" 
       <legend className="sr-only">Dina kontaktuppgifter</legend>
       <label>Namn<input name="name" autoComplete="name" required minLength={2} maxLength={100} value={name} onChange={e => { setName(e.target.value); requestId.current = null; }} /></label>
       <label>Mobilnummer<input name="phone" type="tel" inputMode="tel" autoComplete="tel" required pattern="[+0-9 \(\)\-]{7,25}" maxLength={25} value={phone} onChange={e => { setPhone(e.target.value); requestId.current = null; }} /></label>
-      <p className="text-sm leading-6 text-muted">Vi använder ditt namn och nummer för att kontakta dig om {purpose === "skonsmon" ? "öppningen och ditt medlemskap i Skönsmon" : "din förfrågan i Sörberge"}. <Link className="underline underline-offset-4" href="/integritet">Så hanteras uppgifterna.</Link></p>
+      <p className="text-sm leading-6 text-muted">Vi använder ditt namn och nummer för att kontakta dig om {purpose === "skonsmon" ? "öppningen och ditt medlemskap i Skönsmon" : "din förfrågan i Sörberge"}. <Link prefetch={false} className="underline underline-offset-4" href="/integritet">Så hanteras uppgifterna.</Link></p>
       {!emailEnabled && <p className="text-sm leading-6 text-muted">Fortsätt till din e-postapp och skicka det förifyllda mejlet till oss. Du betalar inget nu.</p>}
       <button type="submit" className="button button-lime w-full" disabled={status === "sending"}>{status === "sending" ? "Skickar…" : emailEnabled ? "Skicka intresseanmälan" : "Fortsätt till e-post"}</button>
     </fieldset>

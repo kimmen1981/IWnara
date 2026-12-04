@@ -33,11 +33,11 @@ export async function POST(request: Request) {
     body = parsed;
   } catch { return reply(400); }
   const { name, phone, purpose, requestId } = body;
-  if (typeof name !== "string" || name.trim().length < 2 || name.length > 100 || /[\r\n\x00-\x1f]/.test(name) || typeof phone !== "string" || !/^[+\d ()-]{7,25}$/.test(phone) || phone.replace(/\D/g, "").length < 7 || !["skonsmon", "intro", "member"].includes(String(purpose)) || typeof requestId !== "string" || !/^[a-f0-9-]{36}$/i.test(requestId)) return reply(400);
+  if (typeof name !== "string" || name.trim().length < 2 || name.length > 100 || /[\r\n\x00-\x1f]/.test(name) || typeof phone !== "string" || !/^[+\d ()-]{7,25}$/.test(phone) || phone.replace(/\D/g, "").length < 7 || !["skonsmon", "intro", "trial", "member"].includes(String(purpose)) || typeof requestId !== "string" || !/^[a-f0-9-]{36}$/i.test(requestId)) return reply(400);
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.MAIL_FROM;
   if (!apiKey || !from) return reply(503);
-  const subject = purpose === "skonsmon" ? bookingSubject : purpose === "intro" ? "Introduktion i Sörberge" : "Hjälp med medlemskap i Sörberge";
+  const subject = purpose === "skonsmon" ? bookingSubject : purpose === "intro" ? "Introduktion i Sörberge" : purpose === "trial" ? "Gratis provträning på egen hand i Sörberge" : "Hjälp med medlemskap i Sörberge";
   const text = `Namn: ${name.trim()}\nMobilnummer: ${phone.trim()}\n\nFörfrågan via IW Nära: ${subject}`;
   try {
     const response = await fetch("https://api.resend.com/emails", {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
+import { SocialLinks } from "./social-links";
 
 function phoneHref(phone: string) {
   return `tel:+46${phone.replace(/[^0-9]/g, "").slice(1)}`;
@@ -19,6 +20,7 @@ export function SiteFooter() {
             <a className="nav-link mt-5 inline-flex min-h-12 items-center text-base font-medium" href={`mailto:${siteConfig.email}`}>
               {siteConfig.email}
             </a>
+            <SocialLinks />
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
@@ -39,8 +41,9 @@ export function SiteFooter() {
         <div className="mt-9 flex flex-col gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>IW nära <span className="mx-2 text-white/30">/</span> Ditt lokala gym.</p>
           <div className="site-footer-links flex flex-wrap gap-x-5 gap-y-1">
-            <Link className="nav-link" href="/sorberge">Sörberge</Link>
-            <Link className="nav-link" href="/skonsmon">Skönsmon</Link><Link className="nav-link" href="/medlemskap">Medlemskap</Link><Link className="nav-link" href="/butik">Butik</Link><Link className="nav-link" href="/faq">FAQ</Link>
+            <Link prefetch={false} className="nav-link" href="/sorberge">Sörberge</Link>
+            <Link prefetch={false} className="nav-link" href="/skonsmon">Skönsmon</Link><Link prefetch={false} className="nav-link" href="/medlemskap">Medlemskap</Link><Link prefetch={false} className="nav-link" href="/butik">Butik</Link><Link prefetch={false} className="nav-link" href="/faq">FAQ</Link>
+            <Link prefetch={false} className="nav-link" href="/integritet">Integritet</Link>
           </div>
         </div>
       </div>

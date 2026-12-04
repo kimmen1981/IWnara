@@ -1,0 +1,6 @@
+verification/
+docs/
+scripts/
+**/*.tsbuildinfo
+**/.env*
+**/*.log
