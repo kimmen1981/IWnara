@@ -1,3 +1,4 @@
+import { skonsmonOpeningAnnouncement } from "@/lib/skonsmon-opening";
 import Link from "next/link";
 import { membershipUrl, prepaidMemberships, primaryMemberships, trialUrl } from "@/lib/membership";
 
@@ -28,7 +29,7 @@ export function MembershipPricing({ mainHeading = false }: { mainHeading?: boole
         </article>)}</div>
       </section>
       <div className="pricing-trial mt-10 rounded-lg border border-line p-6 sm:p-8"><div><CardHeading className="text-xl font-semibold">Prova på IW Nära</CardHeading><p className="mt-3 text-sm leading-6 text-muted">Första passet bjuder vi på. Registrera din provträning i Sörberge direkt i GymControl.</p></div><a className="button button-light shrink-0" href={trialUrl}>Prova på IW Nära</a></div>
-      <p className="mt-6 text-sm leading-6 text-muted">Skönsmon öppnar i början av december 2026. <Link prefetch={false} className="underline underline-offset-4" href="/skonsmon#forboka">Förboka Skönsmon för 299 kr/mån.</Link></p>
+      <p className="mt-6 text-sm leading-6 text-muted">{skonsmonOpeningAnnouncement} <Link prefetch={false} className="underline underline-offset-4" href="/skonsmon#forboka">Förboka Skönsmon för 299 kr/mån.</Link></p>
     </div>
   </section>;
 }

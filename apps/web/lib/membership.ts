@@ -4,9 +4,8 @@ const gymControlUrl = "https://www.gymcontrol.se/global/webshop/index.php?uid=94
 export const gymControlCardIds = {
   annual: 14,
   flex: 1,
-  // Intentionally retained as requested: ID 9 currently shows the prepaid year,
-  // not the monthly discount plan. Owner must confirm the correct ID before release.
-  discount: 9,
+  // ID 7 is the monthly autogiro; ID 9 is the separate prepaid year.
+  discount: 7,
   "year-adult": 2,
   "year-discount": 9,
   "half-year": 6,
@@ -24,7 +23,7 @@ export const trialUrl = membershipUrl("trial");
 export const primaryMemberships = [
   { id: "annual", label: "Mest populärt", name: "Vuxen – 12 månader", price: "299 kr/mån", description: "Vårt bästa pris för dig som tränar regelbundet.", details: ["Tillgång till gymmet", "Betalas med autogiro", "12 månaders bindningstid"], featured: true },
   { id: "flex", label: "Flexibelt", name: "Vuxen – obundet", price: "349 kr/mån", description: "För dig som vill ha full flexibilitet.", details: ["Ingen bindningstid", "1 månads uppsägningstid", "Betalas med autogiro"], featured: false },
-  { id: "discount", label: "Student · Ungdom · Pensionär", name: "Obundet medlemskap", price: "299 kr/mån", description: "Ett förmånligare medlemskap för student, ungdom och pensionär.", details: ["Ingen bindningstid", "1 månads uppsägningstid", "Gäller mot uppvisande av giltigt underlag"], featured: false },
+  { id: "discount", label: "Student · Ungdom · Pensionär", name: "Obundet medlemskap", price: "299 kr/mån", description: "Obundet autogiro för student, ungdom under 18 år och pensionär. För ungdomar under 18 ska en vårdnadshavare stå som betalare.", details: ["Ingen bindningstid", "1 månads uppsägningstid", "Gäller mot uppvisande av giltigt underlag"], featured: false },
 ] as const;
 export const prepaidMemberships = [
   { id: "year-adult", name: "Helår vuxen", price: "3 500 kr", detail: "Ordinarie helårskort. Motsvarar cirka 292 kr/mån", button: "Köp helårskort" },

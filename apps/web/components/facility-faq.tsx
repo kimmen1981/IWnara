@@ -1,3 +1,4 @@
+import { skonsmonOpeningAnnouncement } from "@/lib/skonsmon-opening";
 import type { Facility } from '@/lib/site-config';
 import { facilityFaq } from '@/lib/faq';
 import { trialUrl } from '@/lib/membership';
@@ -11,7 +12,7 @@ export function FacilityFaq({ facility }: { facility: Facility }) {
     </div>
     <nav aria-label="FAQ-kategorier" className="faq-categories mt-8 flex flex-wrap gap-2">{groups.map(group => <a key={group.id} className="button" href={`#faq-${group.id}`}>{group.title}</a>)}</nav>
     <div className="mt-10 grid items-start gap-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
-      <aside className="rounded-lg border border-line bg-surface p-6"><p className="eyebrow text-muted">IW nära {facility.name}</p><p className="mt-4 text-lg font-medium">En personlig start</p><p className="mt-3 text-sm leading-7 text-muted">{facility.openingNotice ? "Förboka för 299 kr/mån inför öppningen i början av december 2026. Vi kontaktar dig och hjälper dig vidare." : "Prova ett pass gratis och få en genomgång av gymmet. Vi kommer överens om en tid tillsammans."}</p><a className="nav-link mt-4 inline-flex min-h-12 items-center text-sm" href="#kontakt">Prata med oss →</a></aside>
+      <aside className="rounded-lg border border-line bg-surface p-6"><p className="eyebrow text-muted">IW nära {facility.name}</p><p className="mt-4 text-lg font-medium">En personlig start</p><p className="mt-3 text-sm leading-7 text-muted">{facility.openingNotice ? `Förboka för 299 kr/mån. ${skonsmonOpeningAnnouncement} Vi kontaktar dig och hjälper dig vidare.` : "Prova ett pass gratis och få en genomgång av gymmet. Vi kommer överens om en tid tillsammans."}</p><a className="nav-link mt-4 inline-flex min-h-12 items-center text-sm" href="#kontakt">Prata med oss →</a></aside>
       <div className="min-w-0 space-y-10">{groups.map(group => <section key={group.id} id={`faq-${group.id}`} aria-labelledby={`faq-${group.id}-heading`}>
         <h3 id={`faq-${group.id}-heading`} className="mb-4 text-xl font-semibold">{group.title}</h3>
         <div className="overflow-hidden rounded-lg border border-line bg-surface">{group.items.map(item => <details key={item.id} id={`faq-${item.id}`} className="faq-item">
