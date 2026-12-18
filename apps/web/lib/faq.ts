@@ -1,4 +1,4 @@
-import { skonsmonOpeningAnnouncement } from "./skonsmon-opening";
+import { skonsmonOpeningAnnouncement, skonsmonOpeningVisit } from "./skonsmon-opening";
 import { trialUrl } from './membership';
 import type { Facility } from './site-config';
 export type FaqItem = { id: string; question: string; answer: string; link?: { label: string; href: string } };
@@ -15,7 +15,7 @@ export function facilityFaq(f: Facility): FaqGroup[] {
       { id: 'nyborjare', question: 'Passar gymmet mig som aldrig har tränat på gym?', answer: 'Absolut. Du behöver inte vara gymvan eller veta hur maskinerna fungerar för att känna dig välkommen. Vi utgår från dig och hjälper dig att hitta en trygg start och ett upplägg som passar din vardag. ' + (pending ? 'I Skönsmon blir träning och introduktion möjliga efter öppningen.' : 'Boka gärna en introduktion så får du hjälp från början.'), link: contact },
       { id: 'alder', question: 'Vilken åldersgräns gäller?', answer: 'Åldersgränsen är 18 år och vi vill se legitimation vid registreringen. Är du 15–18 år är du välkommen att kontakta oss. Vi gör då en individuell bedömning av om du kan teckna medlemskap och träna på våra anläggningar.', link: contact },
       ...(pending ? [
-        { id: 'oppning', question: 'När öppnar IW Nära Skönsmon?', answer: `${skonsmonOpeningAnnouncement} Vi bygger just nu på Fridhemsgatan 71 i Sundsvall. Mer information delar vi löpande, framför allt på våra sociala medier. Du som förbokar blir kontaktad inför invigningen.` },
+        { id: 'oppning', question: 'När öppnar IW Nära Skönsmon?', answer: `${skonsmonOpeningAnnouncement} ${skonsmonOpeningVisit} Du som förbokar medlemskap blir kontaktad separat.` },
         { id: 'forbokning', question: 'Hur förbokar jag medlemskap i Skönsmon?', answer: 'Klicka på Förboka medlemskap och fyll i ditt namn och mobilnummer. Vi kontaktar dig inför öppningen och berättar hur du går vidare med erbjudandet på 299 kr/mån. Ingen betalning görs i intresseformuläret.', link: membership },
       ] : []),
     ] },
